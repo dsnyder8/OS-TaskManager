@@ -168,73 +168,77 @@ void handleEvent(SDL_Event *event, SDL_Renderer *renderer, AppData *data_ptr)
         int x = event->button.x;
         int y = event->button.y;
 
-        if (pointInRect(x, y, app_state->header_pid))
+        // PID COLUMN (0)
+        if (pointInRect(x, y, data_ptr->header_pid))
         {
-            if (app_state->selected_column == 0)
+            if (data_ptr->selected_column == 0)
             {
-                app_state->is_ascending = !app_state->is_ascending;
+                data_ptr->is_ascending = !data_ptr->is_ascending;
             }
             else
             {
-                app_state->selected_column = 0;
-                app_state->is_ascending = true;
+                data_ptr->selected_column = 0;
+                data_ptr->is_ascending = true;
             }
         }
-        else if (pointInRect(x, y, app_state->header_name))
+        // NAME COLUMN
+        else if (pointInRect(x, y, data_ptr->header_name))
         {
-            if (app_state->selected_column == 1)
+            if (data_ptr->selected_column == 1)
             {
-                app_state->is_ascending = !app_state->is_ascending;
+                data_ptr->is_ascending = !data_ptr->is_ascending;
             }
             else
             {
-                app_state->selected_column = 1;
-                app_state->is_ascending = true;
+                data_ptr->selected_column = 1;
+                data_ptr->is_ascending = true;
             }
         }
-        else if (pointInRect(x, y, app_state->header_ppid))
+        // PPID COLUMN
+        else if (pointInRect(x, y, data_ptr->header_ppid))
         {
-            if (app_state->selected_column == 2)
+            if (data_ptr->selected_column == 2)
             {
-                app_state->is_ascending = !app_state->is_ascending;
+                data_ptr->is_ascending = !data_ptr->is_ascending;
             }
             else
             {
-                app_state->selected_column = 2;
-                app_state->is_ascending = true;
+                data_ptr->selected_column = 2;
+                data_ptr->is_ascending = true;
             }
         }
-        else if (pointInRect(x, y, app_state->header_state))
+        // STATE COLUMN
+        else if (pointInRect(x, y, data_ptr->header_state))
         {
-            if (app_state->selected_column == 3)
+            if (data_ptr->selected_column == 3)
             {
-                app_state->is_ascending = !app_state->is_ascending;
+                data_ptr->is_ascending = !data_ptr->is_ascending;
             }
             else
             {
-                app_state->selected_column = 3;
-                app_state->is_ascending = true;
+                data_ptr->selected_column = 3;
+                data_ptr->is_ascending = true;
             }
         }
-        else if (pointInRect(x, y, app_state->header_mem))
+        // MEMORY COLUMN
+        else if (pointInRect(x, y, data_ptr->header_mem))
         {
-            if (app_state->selected_column == 4)
+            if (data_ptr->selected_column == 4)
             {
-                app_state->is_ascending = !app_state->is_ascending;
+                data_ptr->is_ascending = !data_ptr->is_ascending;
             }
             else
             {
-                app_state->selected_column = 4;
-                app_state->is_ascending = true;
+                data_ptr->selected_column = 4;
+                data_ptr->is_ascending = true;
             }
         }
 
-        clearGProcesses(app_state->graphic_entries);
-        populateProcesses(renderer, app_state);
+        clearGProcesses(data_ptr->graphic_entries);
+        populateProcesses(renderer, data_ptr);
     }
     else if (event->type == SDL_MOUSEWHEEL)
     {
-
         int scroll_amount = 20 * event->wheel.y;
         int new_offset = data_ptr->scroll_offset + scroll_amount;
 
@@ -333,68 +337,66 @@ void render(SDL_Renderer *renderer, AppData *data_ptr)
     SDL_RenderPresent(renderer);
 }
 
-void sortData(AppData *app_state)
+void sortData(AppData *data_ptr)
 {
-    // Sorting logic based on selected column and order and calling the comparison function
-
     // Sorting by PID
-    if (app_state->selected_column == 0)
+    if (data_ptr->selected_column == 0)
     {
-        if (app_state->is_ascending == true)
+        if (data_ptr->is_ascending == true)
         {
-            std::sort(app_state->entries.begin(), app_state->entries.end(), cmpPID);
+            std::sort(data_ptr->entries.begin(), data_ptr->entries.end(), cmpPID);
         }
         else
         {
-            std::sort(app_state->entries.begin(), app_state->entries.end(), cmpPIDDesc);
+            std::sort(data_ptr->entries.begin(), data_ptr->entries.end(), cmpPIDDesc);
         }
     }
     // Sorting by NAME
-    else if (app_state->selected_column == 1)
+    else if (data_ptr->selected_column == 1)
     {
-        if (app_state->is_ascending == true)
+        if (data_ptr->is_ascending == true)
         {
-            std::sort(app_state->entries.begin(), app_state->entries.end(), cmpName);
+            std::sort(data_ptr->entries.begin(), data_ptr->entries.end(), cmpName);
         }
         else
         {
-            std::sort(app_state->entries.begin(), app_state->entries.end(), cmpNameDesc);
+            std::sort(data_ptr->entries.begin(), data_ptr->entries.end(), cmpNameDesc);
         }
     }
     // Sorting by Parent PID
-    else if (app_state->selected_column == 2)
+    else if (data_ptr->selected_column == 2)
     {
-        if (app_state->is_ascending == true)
+        if (data_ptr->is_ascending == true)
         {
-            std::sort(app_state->entries.begin(), app_state->entries.end(), cmpPPID);
+            std::sort(data_ptr->entries.begin(), data_ptr->entries.end(), cmpPPID);
         }
         else
         {
-            std::sort(app_state->entries.begin(), app_state->entries.end(), cmpPPIDDesc);
+            std::sort(data_ptr->entries.begin(), data_ptr->entries.end(), cmpPPIDDesc);
         }
     }
-    // Sorting by STATE for the state column
-    else if (app_state->selected_column == 3)
+    // Sorting by STATE
+    else if (data_ptr->selected_column == 3)
     {
-        if (app_state->is_ascending == true)
+        if (data_ptr->is_ascending == true)
         {
-            std::sort(app_state->entries.begin(), app_state->entries.end(), cmpState);
+            std::sort(data_ptr->entries.begin(), data_ptr->entries.end(), cmpState);
         }
         else
         {
-            std::sort(app_state->entries.begin(), app_state->entries.end(), cmpStateDesc);
+            std::sort(data_ptr->entries.begin(), data_ptr->entries.end(), cmpStateDesc);
         }
     }
     // Sorting by MEMORY
-    else if (app_state->selected_column == 4)
+    else if (data_ptr->selected_column == 4)
     {
-        if (app_state->is_ascending == true)
+        if (data_ptr->is_ascending == true)
         {
-            std::sort(app_state->entries.begin(), app_state->entries.end(), cmpMem);
+            std::sort(data_ptr->entries.begin(), data_ptr->entries.end(), cmpMem);
         }
         else
         {
-            std::sort(app_state->entries.begin(), app_state->entries.end(), cmpMemDesc);
+            std::sort(data_ptr->entries.begin(), data_ptr->entries.end(), cmpMemDesc);
         }
     }
 }
