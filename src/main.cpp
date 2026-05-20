@@ -152,10 +152,10 @@ void initialize(SDL_Renderer *renderer, AppData *data_ptr)
 
     // Adjusted headers to properly align all 5 columns
     data_ptr->header_pid = {40, 10, 60, 30};
-    data_ptr->header_name = {120, 10, 200, 30};
-    data_ptr->header_ppid = {340, 10, 70, 30};
-    data_ptr->header_state = {430, 10, 60, 30};
-    data_ptr->header_mem = {510, 10, 150, 30};
+    data_ptr->header_name = {100, 10, 200, 30};
+    data_ptr->header_ppid = {420, 10, 70, 30};
+    data_ptr->header_state = {510, 10, 60, 30};
+    data_ptr->header_mem = {600, 10, 150, 30};
 
     populateProcesses(renderer, data_ptr);
 }
@@ -434,24 +434,24 @@ void populateProcesses(SDL_Renderer *renderer, AppData *data_ptr)
 
         SDL_Surface *s_name = TTF_RenderText_Solid(data_ptr->font, data_ptr->entries[i]->name.c_str(), color);
         g_entry->name_tex = SDL_CreateTextureFromSurface(renderer, s_name);
-        g_entry->name_pos = {120, base_y, s_name->w, s_name->h};
+        g_entry->name_pos = {100, base_y, s_name->w, s_name->h};
         SDL_FreeSurface(s_name);
 
         snprintf(buffer, 64, "%d", data_ptr->entries[i]->ppid);
         SDL_Surface *s_ppid = TTF_RenderText_Solid(data_ptr->font, buffer, color);
         g_entry->ppid_tex = SDL_CreateTextureFromSurface(renderer, s_ppid);
-        g_entry->ppid_pos = {340, base_y, s_ppid->w, s_ppid->h};
+        g_entry->ppid_pos = {420, base_y, s_ppid->w, s_ppid->h};
         SDL_FreeSurface(s_ppid);
 
         SDL_Surface *s_state = TTF_RenderText_Solid(data_ptr->font, data_ptr->entries[i]->state.c_str(), color);
         g_entry->state_tex = SDL_CreateTextureFromSurface(renderer, s_state);
-        g_entry->state_pos = {430, base_y, s_state->w, s_state->h};
+        g_entry->state_pos = {510, base_y, s_state->w, s_state->h};
         SDL_FreeSurface(s_state);
 
         snprintf(buffer, 64, "%lu", data_ptr->entries[i]->memory_kb / 1024);
         SDL_Surface *s_mem = TTF_RenderText_Solid(data_ptr->font, buffer, color);
         g_entry->mem_tex = SDL_CreateTextureFromSurface(renderer, s_mem);
-        g_entry->mem_pos = {510, base_y, s_mem->w, s_mem->h};
+        g_entry->mem_pos = {600, base_y, s_mem->w, s_mem->h};
         SDL_FreeSurface(s_mem);
 
         data_ptr->graphic_entries.push_back(g_entry);
