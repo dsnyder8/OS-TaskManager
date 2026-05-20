@@ -162,39 +162,75 @@ void initialize(SDL_Renderer *renderer, AppData *data_ptr)
 
 void handleEvent(SDL_Event *event, SDL_Renderer *renderer, AppData *data_ptr)
 {
+
     if (event->type == SDL_MOUSEBUTTONDOWN && event->button.button == SDL_BUTTON_LEFT)
     {
         int x = event->button.x;
         int y = event->button.y;
 
-        if (pointInRect(x, y, data_ptr->header_pid))
+        if (pointInRect(x, y, app_state->header_pid))
         {
-            data_ptr->sort_asc = (data_ptr->sort_column == 0) ? !data_ptr->sort_asc : true;
-            data_ptr->sort_column = 0;
+            if (app_state->selected_column == 0)
+            {
+                app_state->is_ascending = !app_state->is_ascending;
+            }
+            else
+            {
+                app_state->selected_column = 0;
+                app_state->is_ascending = true;
+            }
         }
-        else if (pointInRect(x, y, data_ptr->header_name))
+        else if (pointInRect(x, y, app_state->header_name))
         {
-            data_ptr->sort_asc = (data_ptr->sort_column == 1) ? !data_ptr->sort_asc : true;
-            data_ptr->sort_column = 1;
+            if (app_state->selected_column == 1)
+            {
+                app_state->is_ascending = !app_state->is_ascending;
+            }
+            else
+            {
+                app_state->selected_column = 1;
+                app_state->is_ascending = true;
+            }
         }
-        else if (pointInRect(x, y, data_ptr->header_ppid))
+        else if (pointInRect(x, y, app_state->header_ppid))
         {
-            data_ptr->sort_asc = (data_ptr->sort_column == 2) ? !data_ptr->sort_asc : true;
-            data_ptr->sort_column = 2;
+            if (app_state->selected_column == 2)
+            {
+                app_state->is_ascending = !app_state->is_ascending;
+            }
+            else
+            {
+                app_state->selected_column = 2;
+                app_state->is_ascending = true;
+            }
         }
-        else if (pointInRect(x, y, data_ptr->header_state))
+        else if (pointInRect(x, y, app_state->header_state))
         {
-            data_ptr->sort_asc = (data_ptr->sort_column == 3) ? !data_ptr->sort_asc : true;
-            data_ptr->sort_column = 3;
+            if (app_state->selected_column == 3)
+            {
+                app_state->is_ascending = !app_state->is_ascending;
+            }
+            else
+            {
+                app_state->selected_column = 3;
+                app_state->is_ascending = true;
+            }
         }
-        else if (pointInRect(x, y, data_ptr->header_mem))
+        else if (pointInRect(x, y, app_state->header_mem))
         {
-            data_ptr->sort_asc = (data_ptr->sort_column == 4) ? !data_ptr->sort_asc : true;
-            data_ptr->sort_column = 4;
+            if (app_state->selected_column == 4)
+            {
+                app_state->is_ascending = !app_state->is_ascending;
+            }
+            else
+            {
+                app_state->selected_column = 4;
+                app_state->is_ascending = true;
+            }
         }
 
-        clearGProcesses(data_ptr->graphic_entries);
-        populateProcesses(renderer, data_ptr);
+        clearGProcesses(app_state->graphic_entries);
+        populateProcesses(renderer, app_state);
     }
     else if (event->type == SDL_MOUSEWHEEL)
     {
