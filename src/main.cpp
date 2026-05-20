@@ -53,8 +53,8 @@ typedef struct AppData
     std::vector<ProcessEntry *> entries;
     std::vector<GProcess *> graphic_entries;
 
-    int sort_column = 0; // 0=PID, 1=NAME, 2=PPID, 3=STATE, 4=MEM
-    bool sort_asc = true;
+    int selected_column = 0; // 0=PID, 1=NAME, 2=PPID, 3=STATE, 4=MEM
+    bool is_ascending = true;
     int scroll_offset = 0;
 
     SDL_Rect header_pid;
